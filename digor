@@ -1,0 +1,66 @@
+#!/bin/bash
+
+# 1. Define constants
+MOUNT_POINT="/igor_data"
+ARGS=()       
+WD_SET=false  
+
+# ---------------------------------------------------------
+# Detect if we are running in a Terminal or a Script
+# ---------------------------------------------------------
+if [ -t 1 ]; then
+    # We are in a terminal (User is typing), use -it
+    DOCKER_FLAGS="-it"
+else
+    # We are in a script/pipe (No TTY), use -i only
+    DOCKER_FLAGS="-i"
+fi
+
+# 2. Loop through arguments
+while [[ $# -gt 0 ]]; do
+    key="$1"
+
+    case $key in
+        -set_wd)
+            ARGS+=("$1")
+            shift
+            if [[ $# -gt 0 ]]; then
+                USER_PATH="${1#./}"
+                ARGS+=("${MOUNT_POINT}/${USER_PATH}")
+                WD_SET=true
+            else
+                echo "Error: Argument -set_wd provided without a path."
+                exit 1
+            fi
+            ;;
+        *)
+            ARGS+=("$1")
+            ;;
+    esac
+    shift
+done
+
+# 3. Add default working directory if missing
+if [ "$WD_SET" = false ]; then
+    ARGS+=("-set_wd" "${MOUNT_POINT}")
+fi
+
+# ---------------------------------------------------------
+# Construct command variable
+# ---------------------------------------------------------
+FINAL_CMD=(
+    docker run --rm 
+    -v "$(pwd)":${MOUNT_POINT} 
+    -u ${UID} 
+    $DOCKER_FLAGS         # <--- Uses the variable we set above
+    igor_docker 
+    "${ARGS[@]}"
+)
+
+# 4. Print and Execute
+echo "---------------------------------------------------"
+echo "DEBUG: Executing command:"
+echo "${FINAL_CMD[*]}"
+echo "---------------------------------------------------"
+
+"${FINAL_CMD[@]}"

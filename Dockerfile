@@ -69,13 +69,13 @@ RUN pip show pygor3
 RUN pygor --version
 RUN python3 --version
 
-ENTRYPOINT ["echo"]
+# ENTRYPOINT ["echo"]
 # ENTRYPOINT ["pygor"]
 # ENTRYPOINT ["/home/ceor/.local/bin/pygor"]
 
 #ENTRYPOINT ["/home/ceor/.local/lib/python3.6/site-packages/pygor"]
 
-#ENTRYPOINT ["igor"]
+ENTRYPOINT ["igor"]
 
 #ENTRYPOINT ["${HOME}/miniconda/bin/conda", "run", "--no-capture-output", "-n", "statbiophys", "pygor"]
 #ENTRYPOINT ["${HOME}/miniconda/envs/statbiophys/bin/pygor"]
