@@ -58,9 +58,9 @@ FINAL_CMD=(
 )
 
 # 4. Print and Execute
-echo "---------------------------------------------------"
-echo "DEBUG: Executing command:"
-echo "${FINAL_CMD[*]}"
-echo "---------------------------------------------------"
+# echo "---------------------------------------------------"
+# echo "DEBUG: Executing command:"
+# echo "${FINAL_CMD[*]}"
+# echo "---------------------------------------------------"
 
 "${FINAL_CMD[@]}"
